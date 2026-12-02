@@ -5,9 +5,9 @@
 #
 #
 # 阶段1(只加密钥, 不关密码):
-# curl -fsSL https://raw.githubusercontent.com/<用户名>/ssh-setup/main/setup.sh | bash -s -- add
+# curl -fsSL https://raw.githubusercontent.com/fulltimehunter/ssh-setup/main/setup.sh | bash -s -- add
 # 阶段2(确认 Certd 已改用私钥且测试通过后, 关闭密码登录):
-# curl -fsSL https://raw.githubusercontent.com/<用户名>/ssh-setup/main/setup.sh | bash -s -- close
+# curl -fsSL https://raw.githubusercontent.com/fulltimehunter/ssh-setup/main/setup.sh | bash -s -- close
 # 不带参数直接运行 = add + close 一次做完(适用于没有 Certd 依赖的机器)
 #
 # 恢复方法(服务商后台 VNC/救援控制台):
