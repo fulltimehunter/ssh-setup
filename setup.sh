@@ -5,9 +5,9 @@
 #
 #
 # 阶段1(只加密钥, 不关密码):
-# curl -fsSL https://raw.githubusercontent.com/fulltimehunter/ssh-setup/main/setup.sh | bash -s -- add
+# curl -fsSL https://raw.githubusercontent.com/<用户名>/ssh-setup/main/setup.sh | bash -s -- add
 # 阶段2(确认 Certd 已改用私钥且测试通过后, 关闭密码登录):
-# curl -fsSL https://raw.githubusercontent.com/fulltimehunter/ssh-setup/main/setup.sh | bash -s -- close
+# curl -fsSL https://raw.githubusercontent.com/<用户名>/ssh-setup/main/setup.sh | bash -s -- close
 # 不带参数直接运行 = add + close 一次做完(适用于没有 Certd 依赖的机器)
 #
 # 恢复方法(服务商后台 VNC/救援控制台):
@@ -20,8 +20,8 @@ CERTD_PUB_URL="https://raw.githubusercontent.com/${GITHUB_USER}/ssh-setup/main/c
 set -euo pipefail
 MODE="${1:-all}" # add | close | all
 
-[ "$(id -u)" -eq 0] || { echo "ERROR: 请用 root 运行"; exit 1;}
-[ "$GITHUB_USER"!= "fulltimehunter"] || { echo "ERROR: 请先把脚本里的 GITHUB_USER 改成你的 GitHub 用户名"; exit 1;}
+[ "$(id -u)" -eq 0 ] || { echo "ERROR: 请用 root 运行"; exit 1;}
+[ "$GITHUB_USER" != "YOUR_GITHUB_USERNAME" ] || { echo "ERROR: 请先把脚本里的 GITHUB_USER 改成你的 GitHub 用户名"; exit 1;}
 
 add_keys() {
 echo "==> 从 GitHub 拉取个人公钥: https://github.com/${GITHUB_USER}.keys"
@@ -32,17 +32,17 @@ grep -qE '^(ssh-ed25519|ssh-rsa|ecdsa-sha2-)' "$tmp" || { echo "ERROR: GitHub �
 mkdir -p ~/.ssh; chmod 700 ~/.ssh
 touch ~/.ssh/authorized_keys; chmod 600 ~/.ssh/authorized_keys
 while IFS= read -r key; do
-[ -n "$key"] || continue
+[ -n "$key" ] || continue
 grep -qxF "$key" ~/.ssh/authorized_keys || echo "$key" >> ~/.ssh/authorized_keys
 done < "$tmp"
 echo " 个人公钥已写入"
 
-if [ -n "${CERTD_PUB_URL}"]; then
+if [ -n "${CERTD_PUB_URL}" ]; then
 echo "==> 拉取 Certd 专用公钥: ${CERTD_PUB_URL}"
 local ctmp; ctmp="$(mktemp)"
 if curl -fsSL "$CERTD_PUB_URL" -o "$ctmp" && grep -qE '^(ssh-ed25519|ssh-rsa|ecdsa-sha2-)' "$ctmp"; then
 while IFS= read -r key; do
-[ -n "$key"] || continue
+[ -n "$key" ] || continue
 grep -qxF "$key" ~/.ssh/authorized_keys || echo "$key" >> ~/.ssh/authorized_keys
 done < "$ctmp"
 echo " Certd 公钥已写入"
