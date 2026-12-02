@@ -76,7 +76,7 @@ echo "ERROR: 生效配置里密码登录仍为 yes(可能被其他配置覆盖),
 rm -f /etc/ssh/sshd_config.d/00-key-only.conf
 exit 1
 fi
-systemctl restart ssh 2>/dev/null || systemctl restart sshd 2>/dev/null || service ssh restart
+systemctl restart ssh 2>/dev/null || systemctl restart sshd 2>/dev/null || rc-service sshd restart 2>/dev/null || service sshd restart 2>/dev/null || service ssh restart
 echo "完成 ✅ 密码登录已关闭, 只能用密钥登录(含 Certd 的专用密钥)"
 }
 
