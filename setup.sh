@@ -13,7 +13,7 @@
 # 恢复方法(服务商后台 VNC/救援控制台):
 # rm /etc/ssh/sshd_config.d/00-key-only.conf && systemctl restart ssh
 # ============================================================
-GITHUB_USER="YOUR_GITHUB_USERNAME"
+GITHUB_USER="fulltimehunter"
 # Certd 专用公钥文件, 与本脚本同仓库; 没有 Certd 的可以把这一行留空
 CERTD_PUB_URL="https://raw.githubusercontent.com/${GITHUB_USER}/ssh-setup/main/certd.pub"
 
@@ -21,7 +21,7 @@ set -euo pipefail
 MODE="${1:-all}" # add | close | all
 
 [ "$(id -u)" -eq 0] || { echo "ERROR: 请用 root 运行"; exit 1;}
-[ "$GITHUB_USER"!= "YOUR_GITHUB_USERNAME"] || { echo "ERROR: 请先把脚本里的 GITHUB_USER 改成你的 GitHub 用户名"; exit 1;}
+[ "$GITHUB_USER"!= "fulltimehunter"] || { echo "ERROR: 请先把脚本里的 GITHUB_USER 改成你的 GitHub 用户名"; exit 1;}
 
 add_keys() {
 echo "==> 从 GitHub 拉取个人公钥: https://github.com/${GITHUB_USER}.keys"
