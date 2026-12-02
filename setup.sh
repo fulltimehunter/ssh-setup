@@ -26,8 +26,11 @@ MODE="${1:-all}" # add | close | all
 add_keys() {
 echo "==> 从 GitHub 拉取个人公钥: https://github.com/${GITHUB_USER}.keys"
 local tmp; tmp="$(mktemp)"; trap 'rm -f "$tmp"' RETURN
-curl -fsSL "https://github.com/${GITHUB_USER}.keys" -o "$tmp"
-grep -qE '^(ssh-ed25519|ssh-rsa|ecdsa-sha2-)' "$tmp" || { echo "ERROR: GitHub 上没拉到合法公钥, 已中止, 未做任何修改"; exit 1;}
+if ! curl -fsSL "https://github.com/${GITHUB_USER}.keys" -o "$tmp" || ! grep -qE '^(ssh-ed25519|ssh-rsa|ecdsa-sha2-)' "$tmp"; then
+echo "    github.com 的 .keys 拉取失败, 改从仓库 personal.pub 拉取个人公钥"
+curl -fsSL "https://raw.githubusercontent.com/${GITHUB_USER}/ssh-setup/main/personal.pub" -o "$tmp" || { echo "ERROR: 两个来源都没拉到个人公钥, 已中止, 未做任何修改"; exit 1;}
+grep -qE '^(ssh-ed25519|ssh-rsa|ecdsa-sha2-)' "$tmp" || { echo "ERROR: personal.pub 里没有合法公钥, 已中止, 未做任何修改"; exit 1;}
+fi
 
 mkdir -p ~/.ssh; chmod 700 ~/.ssh
 touch ~/.ssh/authorized_keys; chmod 600 ~/.ssh/authorized_keys
